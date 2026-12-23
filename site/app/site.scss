@@ -1,22 +1,12 @@
-// the app's own styles fill a fixed window; the site scrolls
+// the app's own styles fill a fixed window; the site only scrolls when the screen is too short for it
 html,
 body {
   height: auto;
   overflow: visible;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background: #6cb6ff;
   color: #10141b;
   font: 17px/1.55 var(--site-font), -apple-system, sans-serif;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }

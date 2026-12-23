@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="A sample shop app next to Moblog, which lists the app's logs" width="100%">
+  <img src="assets/screenshot.png" alt="A sample travel app next to Moblog, which lists the app's logs" width="100%">
 </p>
 
 ## Why
@@ -34,7 +34,7 @@ app by itself, reconnects when the app restarts, and stays at the side of your s
 - **Copy request.** Copies the method, URL and payload, without headers.
 
 <p align="center">
-  <img src="assets/network.png" alt="Moblog's Network tab with a failed checkout request opened" width="80%">
+  <img src="assets/network.png" alt="Moblog's Network tab with a failed booking request opened" width="80%">
 </p>
 
 ## Install

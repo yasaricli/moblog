@@ -56,35 +56,41 @@ const request = ({ method = "GET", path, payload, status = 200, response, ms }) 
   );
 };
 
-export const PRODUCTS = [
-  { id: 1, name: "Trail tent", price: 189, color: "#e2794b" },
-  { id: 2, name: "Camp stove", price: 64, color: "#3d8b7d" },
-  { id: 3, name: "Head torch", price: 32, color: "#7a62c9" },
+export const STAYS = [
+  { id: 1, name: "Pine Lake Cabin", place: "Telemark, Norway", price: 148, rating: 4.92, scene: "lake" },
+  { id: 2, name: "Dune Dome", place: "Merzouga, Morocco", price: 96, rating: 4.87, scene: "desert" },
+  { id: 3, name: "Cliff House", place: "Azenhas, Portugal", price: 210, rating: 4.95, scene: "coast" },
 ];
 
 const openApp = async () => {
   log("log", "App started", { version: "2.4.0", platform: "ios", hermes: true });
-  log("log", "Restored session", { user: { id: 42, name: "Ada" }, favorites: [1, 3] });
-  const items = PRODUCTS.map(({ id, name, price }) => ({ id, name, price }));
-  await request({ path: "/products?limit=3", response: { items, total: items.length }, ms: 184 });
-  log("log", "Products loaded", items);
-  log("warn", "Image has no size, it will not be shown: camp-stove.png");
+  log("log", "Restored session", { user: { id: 42, name: "Ada" }, currency: "USD" });
+  const items = STAYS.map(({ id, name, price }) => ({ id, name, price }));
+  await request({ path: "/stays?guests=2&sort=rating", response: { items, total: items.length }, ms: 184 });
+  log("log", "Stays loaded", items);
+  log("warn", "Slow image: pine-lake-cabin.jpg took 1240 ms");
 };
 
-export const addToCart = async ({ id, name, price }) => {
-  log("log", "Add to cart", { id, name, price });
-  await request({ method: "POST", path: "/cart", payload: { productId: id, quantity: 1 }, status: 201, response: { ok: true, productId: id }, ms: 126 });
+export const openStay = async ({ id, name, place, price, rating }) => {
+  log("log", "Open stay", { id, name });
+  await request({ path: `/stays/${id}`, response: { id, name, place, price, rating, amenities: ["wifi", "kitchen", "parking"] }, ms: 97 });
 };
 
-export const checkout = async (items) => {
-  log("log", "Checkout started", { items });
-  await request({ method: "POST", path: "/checkout", payload: { items }, status: 503, response: { error: "Payment service unavailable" }, ms: 412 });
-  log("error", new Error("Checkout failed with status 503"));
+export const toggleFavorite = async ({ id, name }, liked) => {
+  log("log", liked ? "Favorite added" : "Favorite removed", { id, name });
+  await request({ method: liked ? "PUT" : "DELETE", path: `/favorites/${id}`, response: { id, favorite: liked }, ms: 74 });
+};
+
+export const reserve = async ({ id, price }) => {
+  const payload = { stayId: id, guests: 2, nights: 3, total: price * 3 };
+  log("log", "Reserve", payload);
+  await request({ method: "POST", path: "/bookings", payload, status: 503, response: { error: "Payment service unavailable", retryAfter: 30 }, ms: 612 });
+  log("error", new Error("Booking failed with status 503"));
 };
 
 const answers = {
   ready: () => {
-    emit([{ type: "apps", activeKey: KEY, apps: [{ key: KEY, name: "com.example.camp", device: "iPhone 17", port: 8081, connected: true, network: true }] }]);
+    emit([{ type: "apps", activeKey: KEY, apps: [{ key: KEY, name: "com.example.stays", device: "iPhone 17", port: 8081, connected: true, network: true }] }]);
     openApp();
     return { pinned: true };
   },
