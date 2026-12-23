@@ -1,0 +1,170 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  // room for the macOS window buttons
+  padding: 8px 10px 8px 80px;
+  -webkit-app-region: drag;
+
+  button,
+  select {
+    -webkit-app-region: no-drag;
+  }
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.live {
+  background: var(--ok);
+}
+
+.picker,
+.level,
+.search,
+.button {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.picker,
+.search {
+  flex: 1;
+  min-width: 0;
+}
+
+.button {
+  flex: none;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover:enabled,
+  &[aria-pressed="true"] {
+    color: var(--text);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 60px 16px;
+  color: var(--muted);
+  text-align: center;
+
+  strong {
+    color: var(--text);
+  }
+}
+
+.request {
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+  border-bottom: 1px solid var(--line);
+
+  &:hover {
+    background: var(--panel);
+  }
+}
+
+.open {
+  background: var(--panel);
+}
+
+.summary {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+// wide enough for every label, so the row doesn't move when it says "Copied"
+.copy {
+  width: 100px;
+}
+
+.status {
+  flex: none;
+  width: 28px;
+  color: var(--ok);
+}
+
+.failed .status,
+.failed .path {
+  color: var(--error);
+}
+
+.method {
+  flex: none;
+  width: 46px;
+  color: var(--muted);
+}
+
+.url {
+  flex: 1;
+  min-width: 0;
+}
+
+.path,
+.host {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.host,
+.duration {
+  color: var(--muted);
+}
+
+.duration {
+  flex: none;
+}

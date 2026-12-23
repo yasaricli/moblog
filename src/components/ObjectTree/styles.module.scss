@@ -1,0 +1,55 @@
+.leaf {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.number,
+.boolean {
+  color: var(--number);
+}
+
+.undefined,
+.null,
+.function,
+.note {
+  color: var(--muted);
+}
+
+.name {
+  color: var(--key);
+}
+
+.branch {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.toggle,
+.more {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.more {
+  color: var(--accent);
+}
+
+.arrow {
+  display: inline-block;
+  width: 14px;
+  color: var(--muted);
+}
+
+.children {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 5px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}

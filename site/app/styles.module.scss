@@ -1,0 +1,321 @@
+$ink: #10141b;
+$blue: #6cb6ff;
+$gutter: max(5vw, 16px);
+
+.nav,
+.hero,
+.stage,
+.features,
+.copy,
+.install,
+.footer {
+  padding-inline: max(#{$gutter}, calc((100vw - 1180px) / 2));
+}
+
+.nav {
+  // the logo is drawn in the app's accent color
+  --accent: #{$ink};
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+
+  nav {
+    display: flex;
+    gap: clamp(14px, 3vw, 28px);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $ink;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-color: $ink;
+    }
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px 56px;
+  align-items: end;
+  padding-block: clamp(20px, 4vw, 48px) clamp(24px, 3vw, 40px);
+
+  h1 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 52ch;
+    margin: 0;
+    font-size: 19px;
+  }
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: 540px;
+  padding: 12px 16px 24px;
+  border: 9px solid $ink;
+  border-radius: 46px;
+  background: #fff;
+  box-shadow: 0 24px 50px rgb(8 40 78 / 35%);
+
+  button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #e8f2fd;
+    color: #0b4a86;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:active:enabled {
+      transform: scale(0.96);
+    }
+
+    &:focus-visible {
+      outline-color: #0b4a86;
+    }
+  }
+}
+
+.island {
+  width: 78px;
+  height: 22px;
+  margin: 0 auto;
+  border-radius: 11px;
+  background: $ink;
+}
+
+.appTitle {
+  margin: 20px 0 10px;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.products {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.thumb {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.product {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  small {
+    display: block;
+    color: #56606e;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.phone .checkout {
+  margin-top: auto;
+  min-height: 50px;
+  background: #0b4a86;
+  color: #fff;
+
+  &:disabled {
+    background: #eceff3;
+    color: #56606e;
+    cursor: default;
+  }
+}
+
+.hero .hint {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.window {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 24px 50px rgb(8 40 78 / 45%);
+  // the app's own base text, not the site's
+  font: 12px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.lights {
+  position: absolute;
+  top: 15px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+
+    &:nth-child(2) {
+      background: #febc2e;
+    }
+
+    &:nth-child(3) {
+      background: #28c840;
+    }
+  }
+}
+
+.features,
+.copy,
+.install {
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 56ch;
+    margin: 0 0 12px;
+  }
+
+  pre {
+    margin: 0;
+    padding: 24px;
+    overflow-x: auto;
+    border-radius: 12px;
+    font: 14px/1.6 Menlo, monospace;
+  }
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+  padding-block: clamp(48px, 6vw, 88px);
+  background: #fff;
+}
+
+.copy,
+.install {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 56px;
+  align-items: center;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.copy {
+  background: $ink;
+  color: #e9eef5;
+
+  pre {
+    background: #232a35;
+  }
+}
+
+.install pre {
+  background: $ink;
+  color: #e9eef5;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: $ink;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: #26303f;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px;
+  border-top: 1px solid rgb(16 20 27 / 20%);
+
+  a {
+    color: $ink;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .stage,
+  .features,
+  .copy,
+  .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    width: 270px;
+    height: 430px;
+    margin: 0 auto;
+  }
+}

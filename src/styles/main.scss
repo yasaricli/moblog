@@ -1,0 +1,40 @@
+:root {
+  --bg: #15171c;
+  --panel: #1c1f26;
+  --line: #2b2f39;
+  --text: #e4e6eb;
+  --muted: #8d94a3;
+  --accent: #6cb6ff;
+  --key: #b9a5f0;
+  --number: #e2b36b;
+  --ok: #5cc98a;
+  --warn: #e6c04f;
+  --error: #ff7b72;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
