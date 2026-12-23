@@ -10,6 +10,7 @@
     "start": "next build && electron .",
     "test": "node --test",
     "dist": "next build && electron-builder --mac --publish never",
+    "dist:signed": "next build && APPLE_KEYCHAIN_PROFILE=codebuddy electron-builder --mac --publish never -c.mac.hardenedRuntime=true -c.mac.identity=\"FRONTEKIP YAZILIM LIMITED SIRKETI (M42CJ4M26H)\"",
     "site:dev": "next dev site",
     "site": "next build site"
   },
@@ -38,8 +39,9 @@
     "mac": {
       "icon": "build/icon.png",
       "target": [
-        "dir"
+        "dmg"
       ],
+      "artifactName": "${productName}-${arch}.${ext}",
       "category": "public.app-category.developer-tools",
       "identity": "-",
       "hardenedRuntime": false

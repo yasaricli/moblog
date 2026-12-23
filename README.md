@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/yasaricli/moblog/releases/latest/download/Moblog-arm64.dmg"><b>Download for Mac</b></a> ·
   <a href="https://yasaricli.github.io/moblog/">Try the live demo</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="https://github.com/yasaricli/moblog/issues">Report a problem</a>
@@ -39,7 +40,13 @@ app by itself, reconnects when the app restarts, and stays at the side of your s
 
 ## Install
 
-You need macOS and Node.js 20.9 or newer. There is no prebuilt download yet.
+Download [Moblog-arm64.dmg](https://github.com/yasaricli/moblog/releases/latest/download/Moblog-arm64.dmg), open it and
+drag **Moblog** to Applications. It needs a Mac with Apple silicon. Then start Metro and open your app; it shows up in
+Moblog by itself.
+
+### Build it yourself
+
+You need macOS and Node.js 20.9 or newer.
 
 ```bash
 git clone https://github.com/yasaricli/moblog.git
@@ -48,8 +55,7 @@ npm install
 npm run dist
 ```
 
-Drag `Moblog.app` from the folder inside `dist/` to Applications. Then start Metro and open your app; it shows up in
-Moblog by itself.
+Drag `Moblog.app` from the folder inside `dist/` to Applications.
 
 ## Compatibility
 

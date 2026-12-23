@@ -9,7 +9,8 @@ npm start
 |---|---|
 | `npm start` | Builds the UI and runs Moblog. |
 | `npm test` | Tests how debugger events are translated and formatted. |
-| `npm run dist` | Builds `Moblog.app` into `dist/`, signed for this computer only. |
+| `npm run dist` | Builds `Moblog.app` and the `.dmg` into `dist/`, signed for this computer only. |
+| `npm run dist:signed` | The same, signed with the Developer ID and notarized by Apple. This is the one to release. |
 | `npm run site:dev` | Runs the website at `http://localhost:3000/moblog`. |
 | `npm run site` | Exports the website to `site/out/`. |
 

@@ -273,7 +273,7 @@ $ink: #10141b;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 12px;
+  margin: 12px 12px 0 0;
   padding: 0 22px;
   border-radius: 12px;
   background: $ink;
@@ -288,6 +288,10 @@ $ink: #10141b;
   &:focus-visible {
     outline: 3px solid #fff;
   }
+}
+
+.requires {
+  white-space: nowrap;
 }
 
 .features {
@@ -342,8 +346,9 @@ $ink: #10141b;
     height: 100%;
   }
 
-  // the GitHub link stays; the height goes to Moblog
+  // the links in the nav stay; the height goes to Moblog
   .cta,
+  .requires,
   .statusBar,
   .features {
     display: none;

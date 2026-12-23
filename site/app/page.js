@@ -11,6 +11,8 @@ import Phone from "./partials/Phone";
 import Styles from "./styles.module.scss";
 
 const REPO = "https://github.com/yasaricli/moblog";
+// always the newest release: the file name has no version in it
+const DOWNLOAD = `${REPO}/releases/latest/download/Moblog-arm64.dmg`;
 const DOCS = `${REPO}/tree/develop/docs`;
 
 const FEATURES = ["Nothing to add to your app", "Follows the app in front", "Keeps logs through reloads", "Copies a request in one click"];
@@ -24,6 +26,7 @@ const HomePage = () => (
         Moblog
       </span>
       <nav>
+        <a href={DOWNLOAD}>Download</a>
         <a href={DOCS}>Docs</a>
         <a href={REPO}>GitHub</a>
       </nav>
@@ -33,9 +36,10 @@ const HomePage = () => (
       <h1>Your React Native logs, always in view</h1>
       <div>
         <p>A small macOS window for the console and network of the app you&apos;re running. Tap the sample app to try it.</p>
-        <a className={Styles.cta} href={`${REPO}#install`}>
-          Get Moblog
+        <a className={Styles.cta} href={DOWNLOAD}>
+          Download for Mac
         </a>
+        <small className={Styles.requires}>Needs a Mac with Apple silicon</small>
       </div>
     </section>
 
