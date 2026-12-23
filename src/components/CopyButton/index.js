@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-const LABELS = { idle: "Copy request", copied: "Copied", failed: "Copy failed" };
+const LABELS = { copied: "Copied", failed: "Copy failed" };
 
-const CopyButton = ({ className, getText }) => {
+const CopyButton = ({ className, label, getText }) => {
   const [state, setState] = useState("idle");
 
   useEffect(() => {
@@ -11,11 +11,18 @@ const CopyButton = ({ className, getText }) => {
     return () => clearTimeout(timer);
   }, [state]);
 
-  const copy = () => navigator.clipboard.writeText(getText()).then(() => setState("copied"), () => setState("failed"));
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(await getText());
+      setState("copied");
+    } catch {
+      setState("failed");
+    }
+  };
 
   return (
     <button className={className} onClick={copy}>
-      {LABELS[state]}
+      {LABELS[state] || label}
     </button>
   );
 };

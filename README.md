@@ -28,11 +28,13 @@ app by itself, reconnects when the app restarts, and stays at the side of your s
 ## Features
 
 - **Nothing to add to your app.** No package, no code, no rebuild. Moblog connects through Metro.
-- **Console.** Logs, warnings and errors, with objects you can expand. Logs from before you opened Moblog are shown too.
+- **Console.** Logs, warnings and errors, with objects you can expand and copy as JSON. Logs from before you opened Moblog are shown too.
 - **Network.** Status, duration, headers, payload and response of every request.
 - **Follows the app in front.** With several apps connected it shows the one in the foreground, or the one you pick.
 - **Keeps old logs.** Reloads and restarts leave a marker instead of an empty screen.
-- **Copy request.** Copies the method, URL and payload, without headers.
+- **Readable errors.** The stack shows your own files first, not lines of the bundle.
+- **Reload.** Reloads the app from Moblog, or with ⌘R.
+- **Copy request.** Copies the method, URL and payload without headers, or the whole request as cURL.
 
 <p align="center">
   <img src="assets/network.png" alt="Moblog's Network tab with a failed booking request opened" width="80%">

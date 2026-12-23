@@ -12,6 +12,23 @@ export const valueText = (value) => {
   return String(value.value);
 };
 
+export const isExpandable = (value) => Boolean(value.objectId) && value.type === "object" && value.subtype !== "error";
+
+const FRAME = /^\s*at (?:(.*?) \()?(?:address at )?(.+?):(\d+):(\d+)\)?$/;
+
+// an error's description is its message followed by its stack, in places of the bundle
+export const splitError = (description) => {
+  const start = description.search(/\n\s+at /);
+  if (start < 0) return { message: description, frames: [] };
+  const frames = description
+    .slice(start + 1)
+    .split("\n")
+    .map((line) => line.match(FRAME))
+    .filter(Boolean)
+    .map(([, methodName = "", file, line, column]) => ({ methodName, file, lineNumber: Number(line), column: Number(column) - 1 }));
+  return { message: description.slice(0, start), frames };
+};
+
 // {a: 1, b: Array(2)} — what a collapsed object looks like
 export const previewText = (value) => {
   const { preview } = value;

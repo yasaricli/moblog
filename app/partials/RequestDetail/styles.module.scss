@@ -20,6 +20,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+.copy {
+  width: 104px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
 .close {
   width: 28px;
   height: 28px;

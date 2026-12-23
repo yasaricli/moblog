@@ -5,6 +5,7 @@ import Logo from "@/components/Logo";
 import useInspectorStore, { currentKey } from "@/store/useInspectorStore";
 
 // Utils
+import { send } from "@/utils/bridge";
 import { cx } from "@/utils/shortcuts";
 
 // Styles
@@ -39,6 +40,9 @@ const Toolbar = () => {
       </select>
       <button className={Styles.button} aria-pressed={pinned} title="Keep the window above other apps" onClick={togglePinned}>
         On top
+      </button>
+      <button className={Styles.button} disabled={!connected} title="Reload the app (⌘R)" onClick={() => send("reload", key)}>
+        Reload
       </button>
       <button className={Styles.button} disabled={!key} onClick={() => clear(key)}>
         Clear

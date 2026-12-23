@@ -10,6 +10,9 @@ import useStickToBottom from "@/hooks/useStickToBottom";
 // Store
 import useInspectorStore, { currentKey } from "@/store/useInspectorStore";
 
+// Utils
+import { isFailed } from "@/utils/shortcuts";
+
 // Styles
 import Styles from "../styles.module.scss";
 
@@ -23,12 +26,13 @@ const NetworkList = () => {
   const requests = useInspectorStore((state) => state.requests[currentKey(state)]);
   const network = useInspectorStore((state) => state.apps.find((app) => app.key === currentKey(state))?.network);
   const filter = useInspectorStore((state) => state.filter);
+  const failedOnly = useInspectorStore((state) => state.failedOnly);
   const [openId, setOpenId] = useState("");
 
   const rows = useMemo(() => {
     const query = filter.toLowerCase();
-    return (requests || []).filter((r) => `${r.method} ${r.status || ""} ${r.url}`.toLowerCase().includes(query));
-  }, [requests, filter]);
+    return (requests || []).filter((r) => (!failedOnly || isFailed(r)) && `${r.method} ${r.status || ""} ${r.url}`.toLowerCase().includes(query));
+  }, [requests, filter, failedOnly]);
   const scroll = useStickToBottom(rows);
   const open = requests?.find((r) => r.id === openId);
 

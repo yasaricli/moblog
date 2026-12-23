@@ -12,7 +12,7 @@ const describe = (value) => (Array.isArray(value) ? `Array(${value.length})` : "
 
 // a plain value in the shape the debugger would send it
 const remote = (value) => {
-  if (value instanceof Error) return { type: "object", subtype: "error", description: `${value.name}: ${value.message}` };
+  if (value instanceof Error) return { type: "object", subtype: "error", description: `${value.name}: ${value.message}\n    at reserve (index.bundle:1:1)` };
   if (typeof value !== "object") return { type: typeof value, value };
   const objectId = String(++nextId);
   objects.set(objectId, value);
@@ -88,6 +88,12 @@ export const reserve = async ({ id, price }) => {
   log("error", new Error("Booking failed with status 503"));
 };
 
+const STACK = [
+  { methodName: "reserve", file: "/stays/src/api/bookings.js", lineNumber: 24 },
+  { methodName: "onPress", file: "/stays/src/screens/StayScreen.js", lineNumber: 58 },
+  { methodName: "_performTransitionSideEffects", file: "/stays/node_modules/react-native/Libraries/Pressability/Pressability.js", lineNumber: 649 },
+];
+
 const answers = {
   ready: () => {
     emit([{ type: "apps", activeKey: KEY, apps: [{ key: KEY, name: "com.example.stays", device: "iPhone 17", port: 8081, connected: true, network: true }] }]);
@@ -95,11 +101,17 @@ const answers = {
     return { pinned: true };
   },
   properties: ({ objectId }) => Object.entries(objects.get(objectId)).map(([name, value]) => ({ name, value: remote(value) })),
+  json: ({ objectId }) => JSON.stringify(objects.get(objectId), undefined, 2),
+  stack: () => STACK,
   body: ({ id }) => ({ text: bodies.get(id) }),
 };
 
 globalThis.moblog = {
-  send: () => {},
+  send: (channel) => {
+    if (channel !== "reload") return;
+    emit([{ type: "log", key: KEY, log: { id: ++nextId, level: "divider", text: "Reloaded", time: Date.now(), args: [] } }]);
+    openApp();
+  },
   invoke: async (channel, data) => answers[channel](data),
   on: (_channel, fn) => {
     emit = fn;

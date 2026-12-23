@@ -4,7 +4,7 @@ import { memo, useEffect, useRef } from "react";
 import CopyButton from "@/components/CopyButton";
 
 // Utils
-import { cx, formatDuration, requestText, splitUrl } from "@/utils/shortcuts";
+import { cx, formatDuration, isFailed, requestText, splitUrl } from "@/utils/shortcuts";
 
 // Styles
 import Styles from "../styles.module.scss";
@@ -18,10 +18,8 @@ const RequestRow = ({ request, open, onOpen }) => {
     if (open) row.current.scrollIntoView({ block: "nearest" });
   }, [open]);
 
-  const failed = request.state === "failed" || request.status >= 400;
-
   return (
-    <div ref={row} className={cx(Styles.request, open && Styles.open, failed && Styles.failed)}>
+    <div ref={row} className={cx(Styles.request, open && Styles.open, isFailed(request) && Styles.failed)}>
       <button className={Styles.summary} aria-pressed={open} title={request.url} onClick={() => onOpen(open ? "" : request.id)}>
         <span className={Styles.status}>{request.state === "failed" ? "ERR" : request.status || "…"}</span>
         <span className={Styles.method}>{request.method}</span>
@@ -31,7 +29,7 @@ const RequestRow = ({ request, open, onOpen }) => {
         </span>
         <span className={Styles.duration}>{formatDuration(request)}</span>
       </button>
-      <CopyButton className={cx(Styles.button, Styles.copy)} getText={() => requestText(request)} />
+      <CopyButton label="Copy request" className={cx(Styles.button, Styles.copy)} getText={() => requestText(request)} />
     </div>
   );
 };

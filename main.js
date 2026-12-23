@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, screen } from "electron";
+import { app, BrowserWindow, ipcMain, Menu, screen } from "electron";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -67,9 +67,36 @@ ipcMain.on("pin", (_e, pinned) => {
   win.setAlwaysOnTop(pinned);
 });
 ipcMain.on("select", (_e, key) => inspector.select(key));
+ipcMain.on("reload", (_e, key) => inspector.reload(key));
 ipcMain.on("clear", (_e, key) => inspector.clear(key));
 ipcMain.handle("properties", (_e, query) => inspector.properties(query));
+ipcMain.handle("json", (_e, query) => inspector.json(query));
+ipcMain.handle("stack", (_e, query) => inspector.stack(query));
 ipcMain.handle("body", (_e, query) => inspector.body(query));
+
+// Electron's default menu, except that ⌘R reloads the app being watched instead of this window
+const createMenu = () =>
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate([
+      { role: "appMenu" },
+      { role: "fileMenu" },
+      { role: "editMenu" },
+      {
+        label: "View",
+        submenu: [
+          { label: "Reload App", accelerator: "CommandOrControl+R", click: () => inspector.reload() },
+          { type: "separator" },
+          { role: "resetZoom" },
+          { role: "zoomIn" },
+          { role: "zoomOut" },
+          { type: "separator" },
+          { role: "togglefullscreen" },
+          { role: "toggleDevTools" },
+        ],
+      },
+      { role: "windowMenu" },
+    ]),
+  );
 
 registerAppScheme();
 app.on("window-all-closed", () => app.quit());
@@ -77,5 +104,6 @@ app.on("window-all-closed", () => app.quit());
 app.whenReady().then(() => {
   serveApp(path.join(dir, "out"));
   loadSettings();
+  createMenu();
   createWindow();
 });

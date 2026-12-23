@@ -1,4 +1,5 @@
 .row {
+  position: relative;
   display: flex;
   gap: 10px;
   padding: 4px 12px;
@@ -23,6 +24,7 @@
 
 .args {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   gap: 0 8px;
   min-width: 0;
@@ -34,4 +36,48 @@
   background: var(--panel);
   color: var(--accent);
   text-align: center;
+}
+
+// over the row, so showing it doesn't move the text
+.copy {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: 12px -apple-system, BlinkMacSystemFont, sans-serif;
+  opacity: 0;
+  cursor: pointer;
+
+  .row:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.stack {
+  flex-basis: 100%;
+
+  summary {
+    color: var(--muted);
+    cursor: pointer;
+  }
+}
+
+.frames {
+  margin: 0;
+  padding: 0 0 4px 14px;
+  color: var(--text);
+  list-style: none;
+  overflow-wrap: anywhere;
+
+  span,
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
 }

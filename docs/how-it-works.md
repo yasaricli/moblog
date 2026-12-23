@@ -23,7 +23,8 @@ and `Network` domains and translates their events in [`lib/cdp.js`](../lib/cdp.j
 When a debugger connects, React Native replays the logs it has buffered. That is how you see logs from before Moblog was
 opened. After a reconnect, Moblog skips the ones it already has.
 
-Response bodies and object properties are only read when you open them.
+Response bodies, object properties and error stacks are only read when you open them. A stack points into the bundle, so
+Moblog asks Metro's `/symbolicate` for the places in your source files.
 
 ## Picking the active app
 

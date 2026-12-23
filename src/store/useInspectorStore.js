@@ -2,13 +2,20 @@ import { create } from "zustand";
 
 // Utils
 import { send } from "@/utils/bridge";
-import { formatArgs, previewText } from "@/utils/remote";
+import { formatArgs, previewText, splitError } from "@/utils/remote";
 
 const LIMIT = 1000;
 
 const reduceLog = (state, { key, log }) => {
-  const args = formatArgs(log.args);
-  const entry = { ...log, args, text: log.text || args.map(previewText).join(" ") };
+  let { frames = [] } = log;
+  const args = formatArgs(log.args).map((arg) => {
+    if (arg.subtype !== "error") return arg;
+    const error = splitError(arg.description);
+    // where the error was made says more than where it was logged
+    if (error.frames.length) frames = error.frames;
+    return { ...arg, description: error.message };
+  });
+  const entry = { ...log, args, frames, text: log.text || args.map(previewText).join(" ") };
   return { logs: { ...state.logs, [key]: [...(state.logs[key] || []), entry].slice(-LIMIT) } };
 };
 
@@ -37,12 +44,14 @@ const useInspectorStore = create((set) => ({
   tab: "console",
   filter: "",
   level: "all",
+  failedOnly: false,
   pinned: true,
 
   applyEvents: (events) => set((state) => events.reduce((next, event) => ({ ...next, ...REDUCERS[event.type](next, event) }), state)),
   setTab: (tab) => set({ tab }),
   setFilter: (filter) => set({ filter }),
   setLevel: (level) => set({ level }),
+  toggleFailedOnly: () => set((state) => ({ failedOnly: !state.failedOnly })),
   setPinned: (pinned) => set({ pinned }),
   togglePinned: () =>
     set((state) => {

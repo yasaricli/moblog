@@ -24,6 +24,22 @@ export const prettyJson = (text) => {
   }
 };
 
+export const isFailed = ({ state, status }) => state === "failed" || status >= 400;
+
+const quote = (text) => `'${text.replaceAll("'", "'\\''")}'`;
+
+// curl works these out itself; copied values would break the request or its output
+const CURL_HEADERS = ["content-length", "accept-encoding", "host"];
+
+export const curlText = ({ method, url, requestHeaders = {}, payload }) => {
+  const headers = Object.entries(requestHeaders).filter(([name]) => !CURL_HEADERS.includes(name.toLowerCase()));
+  return [
+    `curl ${method === "HEAD" ? "--head" : `-X ${method}`} ${quote(url)}`,
+    ...headers.map(([name, value]) => `-H ${quote(`${name}: ${value}`)}`),
+    ...(payload ? [`--data-raw ${quote(payload)}`] : []),
+  ].join(" \\\n  ");
+};
+
 // what "Copy request" puts on the clipboard
 export const requestText = ({ method, url, payload }) => {
   const line = `${method} --> ${url}`;

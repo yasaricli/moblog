@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 
+// Components
+import CopyButton from "@/components/CopyButton";
+
 // Store
 import useInspectorStore, { currentKey } from "@/store/useInspectorStore";
 
 // Utils
 import { invoke } from "@/utils/bridge";
-import { formatDuration, formatSize, formatTime, prettyJson } from "@/utils/shortcuts";
+import { curlText, formatDuration, formatSize, formatTime, prettyJson } from "@/utils/shortcuts";
 
 // Styles
 import Styles from "./styles.module.scss";
@@ -54,6 +57,7 @@ const RequestDetail = ({ request, onClose }) => (
       <span className={Styles.meta}>
         {[request.method, request.status, formatDuration(request), formatSize(request.size), formatTime(request.time)].filter(Boolean).join(" · ")}
       </span>
+      <CopyButton className={Styles.copy} label="Copy as cURL" getText={() => curlText(request)} />
       <button className={Styles.close} aria-label="Close" onClick={onClose}>
         ×
       </button>

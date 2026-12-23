@@ -6,7 +6,7 @@ import useInspectorStore, { currentKey } from "@/store/useInspectorStore";
 // Utils
 import { invoke } from "@/utils/bridge";
 import { cx } from "@/utils/shortcuts";
-import { previewText, valueText } from "@/utils/remote";
+import { isExpandable, previewText, valueText } from "@/utils/remote";
 
 // Styles
 import Styles from "./styles.module.scss";
@@ -73,8 +73,7 @@ const Branch = ({ name, value }) => {
 };
 
 const ObjectTree = ({ name, value }) => {
-  const expandable = value.objectId && value.type === "object" && value.subtype !== "error";
-  if (expandable) return <Branch name={name} value={value} />;
+  if (isExpandable(value)) return <Branch name={name} value={value} />;
   return <Leaf name={name} value={value} />;
 };
 

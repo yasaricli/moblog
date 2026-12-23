@@ -168,3 +168,10 @@
 .duration {
   flex: none;
 }
+
+.count {
+  margin-left: 6px;
+  color: var(--error);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
